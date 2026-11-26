@@ -46,15 +46,21 @@
                         
                         <div class="flex flex-col md:flex-row bg-white rounded-xl overflow-hidden card-shadow border-l-8 {% if isBreak %}border-slate-400{% else %}border-primary{% endif %} hover-effect" data-aos="fade-up" data-aos-delay="{{ (loop.index0 % 5) * 200 }}">
                             <div class="bg-slate-100 md:w-48 p-6 flex flex-col justify-center items-center shrink-0 border-b md:border-b-0 md:border-r border-slate-200">
-                                <span class="text-xl font-bold text-primary">{{ activity.startTime ? activity.startTime|date('H:i A') : '' }}</span>
-                                <span class="text-sm text-slate-500">{{ activity.endTime ? activity.endTime|date('H:i A') : '' }}</span>
+                                {% if activity.startTime and activity.endTime and activity.startTime|date('H:i') == '00:00' and activity.endTime|date('H:i') == '00:00' %}
+                                    <span class="text-xl font-bold text-primary">-</span>
+                                {% else %}
+                                    <span class="text-xl font-bold text-primary">{{ activity.startTime ? activity.startTime|date('H:i A') : '' }}</span>
+                                    <span class="text-sm text-slate-500">{{ activity.endTime ? activity.endTime|date('H:i A') : '' }}</span>
+                                {% endif %}
                             </div>
                             <div class="p-6 md:p-8 flex-grow flex flex-col justify-between">
                                 <div>
                                     <div class="flex flex-wrap gap-2 items-center mb-2">
-                                        <span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                                            {{ activity.type }}
-                                        </span>
+                                        {% if activity.type != '-' %}
+                                            <span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                                                {{ activity.type }}
+                                            </span>
+                                        {% endif %}
                                         {% if activity.thematicGroup %}
                                             <span class="bg-amber-100 text-amber-900 border border-amber-300 text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1">
                                                 <span class="material-symbols-outlined text-xs text-amber-600">category</span>
